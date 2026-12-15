@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repaso de sliders</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #eef2f6;
+      color: #1e293b;
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .pagina {
+      width: min(1400px, 100%);
+      margin: auto;
+      padding: 40px 24px;
+    }
+
+    .encabezado { margin-bottom: 28px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+    .encabezado p { margin: 0 0 16px; color: #475569; }
+    a { color: #4338ca; text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid #4338ca; outline-offset: 4px; }
+
+    .tarjetas {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .tarjeta {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 6px 20px #0f172a08;
+    }
+
+    .titulo { padding: 22px 24px 18px; }
+    .numero { color: #4338ca; font-size: 0.8rem; font-weight: bold; }
+    h2 { margin: 4px 0 8px; font-size: 1.25rem; }
+    .titulo p { margin: 0 0 12px; color: #475569; }
+    .archivo { font-family: monospace; font-size: 0.9rem; }
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 390px;
+      border: 0;
+      border-top: 1px solid #e2e8f0;
+      background: #f1f5f9;
+    }
+
+    .nota { margin: 24px 0 0; color: #475569; font-size: 0.9rem; }
+
+    @media (max-width: 800px) {
+      .pagina { padding: 24px 16px; }
+      .tarjetas { grid-template-columns: 1fr; }
+      .titulo { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="pagina">
+    <header class="encabezado">
+      <h1>Repaso de sliders</h1>
+      <p>Cinco ejemplos para practicar los botones, los temporizadores y las animaciones.</p>
+      <a href="guia-sliders.md">Ver la guía con código y explicaciones</a>
+    </header>
+
+    <div class="tarjetas">
+      <article class="tarjeta">
+        <header class="titulo">
+          <span class="numero">01 / MANUAL</span>
+          <h2>Slider con dos botones</h2>
+          <p>Cambia de diapositiva al pulsar Anterior o Siguiente.</p>
+          <a class="archivo" href="sliders/slider.html" target="_blank" rel="noopener">slider.html ↗</a>
+        </header>
+        <iframe src="sliders/slider.html" title="Slider manual con botones Anterior y Siguiente"></iframe>
+      </article>
+
+      <article class="tarjeta">
+        <header class="titulo">
+          <span class="numero">02 / AUTOMÁTICO</span>
+          <h2>Slider automático con botones</h2>
+          <p>Avanza cada segundo y reinicia la espera al usar los botones.</p>
+          <a class="archivo" href="sliders/slider_auto.html" target="_blank" rel="noopener">slider_auto.html ↗</a>
+        </header>
+        <iframe src="sliders/slider_auto.html" title="Slider automático con botones Anterior y Siguiente"></iframe>
+      </article>
+
+      <article class="tarjeta">
+        <header class="titulo">
+          <span class="numero">03 / PAUSA</span>
+          <h2>Slider automático con pausa</h2>
+          <p>Avanza cada segundo. El botón permite pausar y reanudar los cambios.</p>
+          <a class="archivo" href="sliders/slider-auto-stop.html" target="_blank" rel="noopener">slider-auto-stop.html ↗</a>
+        </header>
+        <iframe src="sliders/slider-auto-stop.html" title="Slider automático con botón Pausar o Reanudar"></iframe>
+      </article>
+
+      <article class="tarjeta">
+        <header class="titulo">
+          <span class="numero">04 / INFINITO</span>
+          <h2>Slider infinito</h2>
+          <p>Avanza cada tres segundos y mueve la primera diapositiva al final.</p>
+          <a class="archivo" href="sliders/slider-inf.html" target="_blank" rel="noopener">slider-inf.html ↗</a>
+        </header>
+        <iframe src="sliders/slider-inf.html" title="Slider infinito con animación y botón de pausa"></iframe>
+      </article>
+
+      <article class="tarjeta">
+        <header class="titulo">
+          <span class="numero">05 / SOLO CSS</span>
+          <h2>Slider sin JavaScript</h2>
+          <p>Usa una animación CSS, una casilla para pausar y enlaces para navegar.</p>
+          <a class="archivo" href="sliders/slider_css.html" target="_blank" rel="noopener">slider_css.html ↗</a>
+        </header>
+        <iframe src="sliders/slider_css.html" title="Slider CSS con flechas, pausa y reinicio automático"></iframe>
+      </article>
+    </div>
+
+    <p class="nota">Cada tarjeta muestra el archivo original en un iframe. Conserva esta página junto a los cinco archivos HTML para que todos los ejemplos funcionen.</p>
+  </main>
+</body>
+</html>

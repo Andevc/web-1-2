@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Slider automático</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .slider {
+            width: min(90%, 640px);
+        }
+
+        .vista {
+            overflow: hidden;
+            border-radius: 16px;
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .slide {
+            flex: 0 0 100%;
+            height: 250px;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .slide-1 {
+            background: #4338ca;
+        }
+
+        .slide-2 {
+            background: #0f766e;
+        }
+
+        .slide-3 {
+            background: #9d174d;
+        }
+
+        .controles {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        button {
+            border: 0;
+            border-radius: 8px;
+            padding: 10px 18px;
+            background: #1e293b;
+            color: white;
+            font: inherit;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <section class="slider" aria-label="Slider automático">
+        <div class="vista">
+            <div class="slides" id="diapositivas">
+                <div class="slide slide-1">Diapositiva 1</div>
+                <div class="slide slide-2">Diapositiva 2</div>
+                <div class="slide slide-3">Diapositiva 3</div>
+            </div>
+        </div>
+
+        <div class="controles">
+            <button type="button" id="pausa">Pausar</button>
+        </div>
+    </section>
+
+
+    <script>
+        const diapositivas = document.getElementById("diapositivas");
+        const boton = document.getElementById("pausa");
+        let indice = 0;
+
+        function avanzar() {
+            indice = (indice + 1) % diapositivas.children.length;
+            diapositivas.style.transform = `translateX(-${indice * 100}%)`;
+        }
+
+        let timer = setInterval(avanzar, 1000);
+
+        boton.onclick = () => {
+            if (timer !== null) {
+                clearInterval(timer);
+                timer = null;
+                boton.textContent = "Reanudar";
+            } else {
+                timer = setInterval(avanzar, 1000);
+                boton.textContent = "Pausar";
+            }
+        };
+    </script>
+
+</body>
+
+</html>

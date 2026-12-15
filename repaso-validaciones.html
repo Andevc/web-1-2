@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repaso de validaciones</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #eef2f6;
+      color: #1e293b;
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .pagina {
+      width: min(1400px, 100%);
+      margin: auto;
+      padding: 40px 24px;
+    }
+
+    .encabezado { margin-bottom: 28px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+    .encabezado p { margin: 0 0 16px; color: #475569; }
+    a { color: #4338ca; text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid #4338ca; outline-offset: 4px; }
+
+    .tarjetas {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .tarjeta {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 6px 20px #0f172a08;
+    }
+
+    .titulo { padding: 22px 24px 18px; }
+    .numero { color: #4338ca; font-size: 0.8rem; font-weight: bold; }
+    h2 { margin: 4px 0 8px; font-size: 1.25rem; }
+    .titulo p { margin: 0 0 12px; color: #475569; }
+    .archivo { font-family: monospace; font-size: 0.9rem; }
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 390px;
+      border: 0;
+      border-top: 1px solid #e2e8f0;
+      background: #f1f5f9;
+    }
+
+    .nota { margin: 24px 0 0; color: #475569; font-size: 0.9rem; }
+
+    @media (max-width: 800px) {
+      .pagina { padding: 24px 16px; }
+      .tarjetas { grid-template-columns: 1fr; }
+      .titulo { padding: 20px; }
+    }
+
+    .grupo { margin-top: 32px; }
+    .grupo > p { margin: 0 0 16px; color: #475569; }
+    .demo { padding: 16px 24px; border-top: 1px solid #e2e8f0; background: #f8fafc; }
+    .demo form { display: grid; gap: 10px; }
+    .demo label { display: block; }
+    .demo input:not([type="checkbox"]), .demo select {
+      display: block; width: 100%; margin-top: 4px; padding: 8px 10px;
+      border: 1px solid #94a3b8; border-radius: 6px; background: #fff; font: inherit;
+    }
+    .demo input:disabled { background: #e2e8f0; }
+    .demo button {
+      justify-self: start; padding: 8px 14px; border: 0; border-radius: 6px;
+      background: #4338ca; color: white; font: inherit; cursor: pointer;
+    }
+    .demo :focus-visible, summary:focus-visible { outline: 3px solid #4338ca; outline-offset: 3px; }
+    fieldset { margin: 0; border: 1px solid #cbd5e1; border-radius: 6px; }
+    .resultado { min-height: 1.5em; margin: 8px 0 0; color: #166534; }
+    details { padding: 12px 24px; border-top: 1px solid #e2e8f0; }
+    summary { cursor: pointer; color: #4338ca; }
+    pre { overflow: auto; background: #eef2f6; padding: 12px; border-radius: 8px; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  </style>
+</head>
+
+
+<body>
+  <main class="pagina">
+    <header class="encabezado">
+      <h1>Repaso de validaciones</h1>
+      <p>Repasa por tipo de formulario. Cada tarjeta se puede probar por separado y tiene su código.</p>
+      <p><a href="guia-validaciones.md">Ver la guía con fragmentos y explicaciones</a></p>
+      <nav aria-label="Secciones">
+        <a href="#cuenta">Inicio de sesión y registro</a>
+        <a href="#datos-personales">Datos personales y contacto</a>
+        <a href="#opciones-numeros">Opciones y valores numéricos</a>
+        <a href="#fechas-archivos-envio">Fechas, archivos y envío</a>
+      </nav>
+    </header>
+
+    <section class="grupo" aria-labelledby="cuenta">
+      <h2 id="cuenta">Inicio de sesión y registro</h2>
+      <p>Practica el correo, los requisitos de contraseña, cómo mostrarla, cómo confirmar que coincida y la aceptación de términos.</p>
+      <div class="tarjetas">
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">01</span>
+      <h3>Correo con dominio y extensión en HTML</h3>
+      <p>Prueba ana@correo, ana@correo.com y ana+curso@correo.edu.bo. El punto y el + son opcionales antes de la @.</p>
+    </header>
+    <div class="demo">
+      <form id="correo-html">
+<label>Correo
+  <input type="email" required
+         pattern="[a-zA-Z0-9.+]+@[a-zA-Z0-9.]+\.[a-zA-Z]{2,}"
+         title="Usa un correo como ana+curso@correo.com">
+</label>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;correo-html&quot;&gt;
+&lt;label&gt;Correo
+  &lt;input type=&quot;email&quot; required
+         pattern=&quot;[a-zA-Z0-9.+]+@[a-zA-Z0-9.]+\.[a-zA-Z]{2,}&quot;
+         title=&quot;Usa un correo como ana+curso@correo.com&quot;&gt;
+&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+    </details>
+  </article>
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">02</span>
+      <h3>Correo con patrón corto en HTML</h3>
+      <p>Exige algo@algo.algo. Prueba ana@correo y ana@correo.c. Esta versión acepta extensiones de una letra y usuarios con guion bajo.</p>
+    </header>
+    <div class="demo">
+      <form id="correo-corto-html">
+<label>Correo
+  <input type="email" pattern=".+@.+\..+" required>
+</label>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;correo-corto-html&quot;&gt;
+&lt;label&gt;Correo
+  &lt;input type=&quot;email&quot; pattern=&quot;.+@.+\..+&quot; required&gt;
+&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+    </details>
+  </article>
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">03</span>
+      <h3>Correo con patrón corto en JavaScript</h3>
+      <p>Prueba ana@correo y ana@correo.com. Es la versión corta con test() y setCustomValidity().</p>
+    </header>
+    <div class="demo">
+      <form id="correo-corto-js">
+<label>Correo <input type="email" id="correo" required></label>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;correo-corto-js&quot;&gt;
+&lt;label&gt;Correo &lt;input type=&quot;email&quot; id=&quot;correo&quot; required&gt;&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+const correo = document.getElementById(&quot;correo&quot;);
+
+correo.addEventListener(&quot;input&quot;, () =&gt; {
+  const valido = /^.+@.+\..+$/.test(correo.value);
+  correo.setCustomValidity(
+    !correo.value || valido ? &quot;&quot; : &quot;Ejemplo: ana@correo.com&quot;
+  );
+});
+&lt;/script&gt;</code></pre>
+    </details>
+  </article>
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">04</span>
+      <h3>Correo con reglas de caracteres en JavaScript</h3>
+      <p>Prueba ana+curso@correo.edu.bo, ana_curso@correo.com y ana@correo.c. Solo el primero pasa.</p>
+    </header>
+    <div class="demo">
+      <form id="correo-js">
+<label>Correo <input type="email" id="correo-reglas" required></label>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;correo-js&quot;&gt;
+&lt;label&gt;Correo &lt;input type=&quot;email&quot; id=&quot;correo-reglas&quot; required&gt;&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+const correo = document.getElementById(&quot;correo-reglas&quot;);
+
+correo.addEventListener(&quot;input&quot;, () =&gt; {
+  const [usuario, dominio = &quot;&quot;] = correo.value.split(&quot;@&quot;);
+  const extension = dominio.split(&quot;.&quot;).pop();
+  let error = &quot;&quot;;
+
+  if (/[^a-z0-9.+]/i.test(usuario)) {
+    error = &quot;Antes de la @ usa letras, números, puntos o +.&quot;;
+  } else if (/[^a-z0-9.]/i.test(dominio)) {
+    error = &quot;En el dominio usa letras, números y puntos.&quot;;
+  } else if (correo.value &amp;&amp; (!dominio.includes(&quot;.&quot;) || !/^[a-z]{2,}$/i.test(extension))) {
+    error = &quot;Escribe un dominio con extensión, como correo.com.&quot;;
+  }
+
+  correo.setCustomValidity(error);
+});
+&lt;/script&gt;</code></pre>
+    </details>
+  </article>
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">05</span>
+      <h3>Contraseña con requisitos</h3>
+      <p>Prueba Curso123 y Curso123!. Usa al menos ocho caracteres, una mayúscula, una minúscula, un número y un símbolo.</p>
+    </header>
+    <div class="demo">
+      <form id="requisitos-clave">
+<label>Contraseña
+  <input type="password" id="clave-reglas" minlength="8" autocomplete="new-password" required>
+</label>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;requisitos-clave&quot;&gt;
+&lt;label&gt;Contraseña
+  &lt;input type=&quot;password&quot; id=&quot;clave-reglas&quot; minlength=&quot;8&quot; autocomplete=&quot;new-password&quot; required&gt;
+&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+const clave = document.getElementById(&quot;clave-reglas&quot;);
+
+clave.addEventListener(&quot;input&quot;, () =&gt; {
+  const valor = clave.value;
+  const mayuscula = /[A-Z]/.test(valor);
+  const minuscula = /[a-z]/.test(valor);
+  const numero = /[0-9]/.test(valor);
+  const simbolo = /[\p{P}\p{S}]/u.test(valor);
+  const cumple = mayuscula &amp;&amp; minuscula &amp;&amp; numero &amp;&amp; simbolo;
+
+  clave.setCustomValidity(
+    !valor || cumple ? &quot;&quot; : &quot;Incluye mayúscula, minúscula, número y símbolo.&quot;
+  );
+});
+&lt;/script&gt;</code></pre>
+    </details>
+  </article>
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">06</span>
+      <h3>Mostrar u ocultar la contraseña</h3>
+      <p>Escribe una contraseña de prueba y marca Ver contraseña. La casilla cambia el tipo del campo.</p>
+    </header>
+    <div class="demo">
+      <form id="ver-clave">
+<label>Contraseña <input type="password" id="clave-visible" required></label>
+<label><input type="checkbox" id="mostrar"> Ver contraseña</label>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;ver-clave&quot;&gt;
+&lt;label&gt;Contraseña &lt;input type=&quot;password&quot; id=&quot;clave-visible&quot; required&gt;&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;mostrar&quot;&gt; Ver contraseña&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+const clave = document.getElementById(&quot;clave-visible&quot;);
+const mostrar = document.getElementById(&quot;mostrar&quot;);
+
+mostrar.addEventListener(&quot;change&quot;, () =&gt; {
+  clave.type = mostrar.checked ? &quot;text&quot; : &quot;password&quot;;
+});
+&lt;/script&gt;</code></pre>
+    </details>
+  </article>
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">07</span>
+      <h3>Confirmar contraseña</h3>
+      <p>Escribe dos valores distintos, valida y después hazlos coincidir. Cambiar cualquiera de los campos vuelve a comprobarlos.</p>
+    </header>
+    <div class="demo">
+      <form id="comparar">
+<label>Contraseña <input type="password" id="clave" required></label>
+<label>Confirmación <input type="password" id="confirmacion" required></label>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;comparar&quot;&gt;
+&lt;label&gt;Contraseña &lt;input type=&quot;password&quot; id=&quot;clave&quot; required&gt;&lt;/label&gt;
+&lt;label&gt;Confirmación &lt;input type=&quot;password&quot; id=&quot;confirmacion&quot; required&gt;&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+const clave = document.getElementById(&quot;clave&quot;);
+const confirmacion = document.getElementById(&quot;confirmacion&quot;);
+
+function compararClaves() {
+  const distintas = confirmacion.value &amp;&amp; clave.value !== confirmacion.value;
+  confirmacion.setCustomValidity(
+    distintas ? &quot;Las contraseñas deben coincidir.&quot; : &quot;&quot;
+  );
+}
+
+clave.addEventListener(&quot;input&quot;, compararClaves);
+confirmacion.addEventListener(&quot;input&quot;, compararClaves);
+&lt;/script&gt;</code></pre>
+    </details>
+  </article>
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">08</span>
+      <h3>Casilla obligatoria</h3>
+      <p>Pulsa Validar antes y después de marcar la casilla.</p>
+    </header>
+    <div class="demo">
+      <form id="terminos">
+<label><input type="checkbox" required> Acepto los términos</label>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;terminos&quot;&gt;
+&lt;label&gt;&lt;input type=&quot;checkbox&quot; required&gt; Acepto los términos&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+    </details>
+  </article>
+      </div>
+    </section>
+
+    <section class="grupo" aria-labelledby="datos-personales">
+      <h2 id="datos-personales">Datos personales y contacto</h2>
+      <p>Practica nombres, códigos, campos de longitud limitada y datos de contacto que dependen de una elección.</p>
+      <div class="tarjetas">
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">09</span>
+      <h3>Campo obligatorio</h3>
+      <p>Prueba enviarlo vacío. El atributo required exige un valor.</p>
+    </header>
+    <div class="demo">
+      <form id="obligatorio">
+<label>Nombre <input type="text" required></label>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;obligatorio&quot;&gt;
+&lt;label&gt;Nombre &lt;input type=&quot;text&quot; required&gt;&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+    </details>
+  </article>
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">10</span>
+      <h3>Texto que contiene solo espacios</h3>
+      <p>Escribe tres espacios y valida. Luego prueba con Ana.</p>
+    </header>
+    <div class="demo">
+      <form id="espacios">
+<label>Nombre <input type="text" id="nombre" required></label>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;espacios&quot;&gt;
+&lt;label&gt;Nombre &lt;input type=&quot;text&quot; id=&quot;nombre&quot; required&gt;&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+const nombre = document.getElementById(&quot;nombre&quot;);
+
+nombre.addEventListener(&quot;input&quot;, () =&gt; {
+  const soloEspacios = nombre.value &amp;&amp; nombre.value.trim() === &quot;&quot;;
+  nombre.setCustomValidity(soloEspacios ? &quot;Escribe un nombre.&quot; : &quot;&quot;);
+});
+&lt;/script&gt;</code></pre>
+    </details>
+  </article>
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">11</span>
+      <h3>Texto de hasta 10 caracteres</h3>
+      <p>Pega 12345678901. maxlength limita lo que puedes introducir.</p>
+    </header>
+    <div class="demo">
+      <form id="maximo">
+<label>Texto <input type="text" maxlength="10" required></label>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;maximo&quot;&gt;
+&lt;label&gt;Texto &lt;input type=&quot;text&quot; maxlength=&quot;10&quot; required&gt;&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+    </details>
+  </article>
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">12</span>
+      <h3>Longitud de 3 a 10 caracteres</h3>
+      <p>Prueba enviar AB y luego ABC. Intenta escribir más de 10 caracteres.</p>
+    </header>
+    <div class="demo">
+      <form id="longitud">
+<label>Texto <input type="text" minlength="3" maxlength="10" required></label>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;longitud&quot;&gt;
+&lt;label&gt;Texto &lt;input type=&quot;text&quot; minlength=&quot;3&quot; maxlength=&quot;10&quot; required&gt;&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+    </details>
+  </article>
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">13</span>
+      <h3>Número de hasta 2 dígitos</h3>
+      <p>Escribe o pega 123. Quedará 12. Las flechas usan el intervalo de 0 a 99.</p>
+    </header>
+    <div class="demo">
+      <form id="dos-digitos">
+<label>Número
+  <input id="numero" type="number" min="0" max="99" step="1" inputmode="numeric" required>
+</label>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;dos-digitos&quot;&gt;
+&lt;label&gt;Número
+  &lt;input id=&quot;numero&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;99&quot; step=&quot;1&quot; inputmode=&quot;numeric&quot; required&gt;
+&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+const numero = document.getElementById(&quot;numero&quot;);
+
+numero.addEventListener(&quot;beforeinput&quot;, (evento) =&gt; {
+  if (evento.data &amp;&amp; /\D/.test(evento.data)) {
+    evento.preventDefault();
+  }
+});
+
+numero.addEventListener(&quot;input&quot;, () =&gt; {
+  const limpio = numero.value.replace(/\D/g, &quot;&quot;).slice(0, 2);
+  if (numero.value !== limpio) numero.value = limpio;
+});
+&lt;/script&gt;</code></pre>
+    </details>
+  </article>
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">14</span>
+      <h3>Código de exactamente 6 dígitos</h3>
+      <p>Prueba 001234 y 12345. El cero inicial se conserva.</p>
+    </header>
+    <div class="demo">
+      <form id="codigo">
+<label>Código
+  <input type="text" inputmode="numeric" pattern="[0-9]{6}" required>
+</label>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;codigo&quot;&gt;
+&lt;label&gt;Código
+  &lt;input type=&quot;text&quot; inputmode=&quot;numeric&quot; pattern=&quot;[0-9]{6}&quot; required&gt;
+&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+    </details>
+  </article>
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">15</span>
+      <h3>Campo obligatorio según una opción</h3>
+      <p>Elige Llamada y deja vacío el teléfono. Luego elige Correo y vuelve a validar.</p>
+    </header>
+    <div class="demo">
+      <form id="telefono-condicional">
+<label>Contacto
+  <select id="contacto">
+    <option value="correo">Correo</option>
+    <option value="llamada">Llamada</option>
+  </select>
+</label>
+<label>Teléfono <input type="tel" id="telefono"></label>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;telefono-condicional&quot;&gt;
+&lt;label&gt;Contacto
+  &lt;select id=&quot;contacto&quot;&gt;
+    &lt;option value=&quot;correo&quot;&gt;Correo&lt;/option&gt;
+    &lt;option value=&quot;llamada&quot;&gt;Llamada&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/label&gt;
+&lt;label&gt;Teléfono &lt;input type=&quot;tel&quot; id=&quot;telefono&quot;&gt;&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+const contacto = document.getElementById(&quot;contacto&quot;);
+const telefono = document.getElementById(&quot;telefono&quot;);
+
+function actualizarTelefono() {
+  telefono.required = contacto.value === &quot;llamada&quot;;
+}
+
+contacto.addEventListener(&quot;change&quot;, actualizarTelefono);
+actualizarTelefono();
+&lt;/script&gt;</code></pre>
+    </details>
+  </article>
+      </div>
+    </section>
+
+    <section class="grupo" aria-labelledby="opciones-numeros">
+      <h2 id="opciones-numeros">Opciones y valores numéricos</h2>
+      <p>Practica selecciones, casillas, rangos, decimales y cantidades limitadas por el stock.</p>
+      <div class="tarjetas">
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">16</span>
+      <h3>Selección obligatoria</h3>
+      <p>Prueba validar con la opción inicial y después elige un turno.</p>
+    </header>
+    <div class="demo">
+      <form id="elegir">
+<label>Turno
+  <select required>
+    <option value="">Elige un turno</option>
+    <option>Mañana</option>
+    <option>Tarde</option>
+  </select>
+</label>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;elegir&quot;&gt;
+&lt;label&gt;Turno
+  &lt;select required&gt;
+    &lt;option value=&quot;&quot;&gt;Elige un turno&lt;/option&gt;
+    &lt;option&gt;Mañana&lt;/option&gt;
+    &lt;option&gt;Tarde&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+    </details>
+  </article>
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">17</span>
+      <h3>Seleccionar al menos dos casillas</h3>
+      <p>Marca una opción y valida. Luego marca una segunda.</p>
+    </header>
+    <div class="demo">
+      <form id="casillas">
+<fieldset id="temas">
+  <legend>Elige al menos dos temas</legend>
+  <label><input type="checkbox"> HTML</label>
+  <label><input type="checkbox"> CSS</label>
+  <label><input type="checkbox"> JavaScript</label>
+</fieldset>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;casillas&quot;&gt;
+&lt;fieldset id=&quot;temas&quot;&gt;
+  &lt;legend&gt;Elige al menos dos temas&lt;/legend&gt;
+  &lt;label&gt;&lt;input type=&quot;checkbox&quot;&gt; HTML&lt;/label&gt;
+  &lt;label&gt;&lt;input type=&quot;checkbox&quot;&gt; CSS&lt;/label&gt;
+  &lt;label&gt;&lt;input type=&quot;checkbox&quot;&gt; JavaScript&lt;/label&gt;
+&lt;/fieldset&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+const temas = document.getElementById(&quot;temas&quot;);
+const primera = temas.querySelector(&quot;input&quot;);
+
+function validarCasillas() {
+  const marcadas = temas.querySelectorAll(&quot;input:checked&quot;).length;
+  primera.setCustomValidity(marcadas &gt;= 2 ? &quot;&quot; : &quot;Marca al menos dos opciones.&quot;);
+}
+
+temas.addEventListener(&quot;change&quot;, validarCasillas);
+validarCasillas();
+&lt;/script&gt;</code></pre>
+    </details>
+  </article>
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">18</span>
+      <h3>Número entero entre 0 y 100</h3>
+      <p>Prueba 85, 101 y 9,5. El paso es de un entero.</p>
+    </header>
+    <div class="demo">
+      <form id="nota">
+<label>Nota <input type="number" min="0" max="100" step="1" required></label>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;nota&quot;&gt;
+&lt;label&gt;Nota &lt;input type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;1&quot; required&gt;&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+    </details>
+  </article>
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">19</span>
+      <h3>Precio con incrementos de un centavo</h3>
+      <p>Prueba 1.25, 0 y 1.255. Usa el separador decimal de tu navegador.</p>
+    </header>
+    <div class="demo">
+      <form id="precio">
+<label>Precio <input type="number" min="0.01" step="0.01" required></label>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;precio&quot;&gt;
+&lt;label&gt;Precio &lt;input type=&quot;number&quot; min=&quot;0.01&quot; step=&quot;0.01&quot; required&gt;&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+    </details>
+  </article>
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">20</span>
+      <h3>Cantidad limitada por el stock</h3>
+      <p>Hay cinco unidades. Prueba pedir seis y después cinco.</p>
+    </header>
+    <div class="demo">
+      <form id="existencias">
+<label>Cantidad <input type="number" id="cantidad" min="1" step="1" required></label>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;existencias&quot;&gt;
+&lt;label&gt;Cantidad &lt;input type=&quot;number&quot; id=&quot;cantidad&quot; min=&quot;1&quot; step=&quot;1&quot; required&gt;&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+const cantidad = document.getElementById(&quot;cantidad&quot;);
+const stock = 5;
+
+cantidad.addEventListener(&quot;input&quot;, () =&gt; {
+  cantidad.setCustomValidity(
+    cantidad.valueAsNumber &gt; stock ? &quot;Solo quedan cinco unidades.&quot; : &quot;&quot;
+  );
+});
+&lt;/script&gt;</code></pre>
+    </details>
+  </article>
+      </div>
+    </section>
+
+    <section class="grupo" aria-labelledby="fechas-archivos-envio">
+      <h2 id="fechas-archivos-envio">Fechas, archivos y envío</h2>
+      <p>Practica la comparación de fechas, el tamaño máximo de un archivo y la cancelación del envío.</p>
+      <div class="tarjetas">
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">21</span>
+      <h3>Fecha de salida posterior a la entrada</h3>
+      <p>Prueba la misma fecha en ambos campos. Después cambia la salida a un día posterior.</p>
+    </header>
+    <div class="demo">
+      <form id="fechas">
+<label>Entrada <input type="date" id="entrada" required></label>
+<label>Salida <input type="date" id="salida" required></label>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;fechas&quot;&gt;
+&lt;label&gt;Entrada &lt;input type=&quot;date&quot; id=&quot;entrada&quot; required&gt;&lt;/label&gt;
+&lt;label&gt;Salida &lt;input type=&quot;date&quot; id=&quot;salida&quot; required&gt;&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+const entrada = document.getElementById(&quot;entrada&quot;);
+const salida = document.getElementById(&quot;salida&quot;);
+
+function validarFechas() {
+  const fueraDeOrden = entrada.value &amp;&amp; salida.value &amp;&amp; salida.value &lt;= entrada.value;
+  salida.setCustomValidity(
+    fueraDeOrden ? &quot;La salida debe ser posterior a la entrada.&quot; : &quot;&quot;
+  );
+}
+
+entrada.addEventListener(&quot;input&quot;, validarFechas);
+salida.addEventListener(&quot;input&quot;, validarFechas);
+&lt;/script&gt;</code></pre>
+    </details>
+  </article>
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">22</span>
+      <h3>Archivo de máximo 2 MB</h3>
+      <p>Elige un archivo de hasta 2 000 000 bytes y otro más grande para comparar.</p>
+    </header>
+    <div class="demo">
+      <form id="archivo">
+<label>Archivo <input type="file" id="adjunto" required></label>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;archivo&quot;&gt;
+&lt;label&gt;Archivo &lt;input type=&quot;file&quot; id=&quot;adjunto&quot; required&gt;&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+const adjunto = document.getElementById(&quot;adjunto&quot;);
+
+adjunto.addEventListener(&quot;change&quot;, () =&gt; {
+  const archivo = adjunto.files[0];
+  const excede = archivo &amp;&amp; archivo.size &gt; 2_000_000;
+  adjunto.setCustomValidity(excede ? &quot;El archivo supera los 2 MB.&quot; : &quot;&quot;);
+});
+&lt;/script&gt;</code></pre>
+    </details>
+  </article>
+<article class="tarjeta">
+    <header class="titulo">
+      <span class="numero">23</span>
+      <h3>Cancelar el envío con preventDefault()</h3>
+      <p>Escribe «acepto» para pasar la comprobación. required revisa primero que el campo tenga un valor.</p>
+    </header>
+    <div class="demo">
+      <form id="envio">
+<label>Escribe «acepto» <input type="text" id="palabra" required></label>
+<p id="aviso-envio" role="status"></p>
+  <button type="submit">Validar</button>
+</form>
+      <p class="resultado" role="status"></p>
+    </div>
+    <details>
+      <summary>Ver código</summary>
+      <pre><code>&lt;form id=&quot;envio&quot;&gt;
+&lt;label&gt;Escribe «acepto» &lt;input type=&quot;text&quot; id=&quot;palabra&quot; required&gt;&lt;/label&gt;
+&lt;p id=&quot;aviso-envio&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+  &lt;button type=&quot;submit&quot;&gt;Validar&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+const formulario = document.getElementById(&quot;envio&quot;);
+const palabra = document.getElementById(&quot;palabra&quot;);
+const aviso = document.getElementById(&quot;aviso-envio&quot;);
+
+formulario.addEventListener(&quot;submit&quot;, (evento) =&gt; {
+  if (palabra.value.trim().toLowerCase() !== &quot;acepto&quot;) {
+    evento.preventDefault();
+    aviso.textContent = &quot;Debes escribir «acepto».&quot;;
+  }
+});
+
+palabra.addEventListener(&quot;input&quot;, () =&gt; {
+  aviso.textContent = &quot;&quot;;
+});
+&lt;/script&gt;</code></pre>
+    </details>
+  </article>
+      </div>
+    </section>
+    <p class="nota"><code>setCustomValidity("mensaje")</code> marca un campo como inválido.
+    <code>setCustomValidity("")</code> borra ese error. Si falla una regla del campo,
+    el navegador muestra el aviso antes de ejecutar <code>submit</code>.
+    Esta página intercepta los envíos válidos para mostrar el resultado sin recargar.</p>
+  </main>
+  <script>
+
+{
+const numero = document.getElementById("numero");
+
+numero.addEventListener("beforeinput", (evento) => {
+  if (evento.data && /\D/.test(evento.data)) {
+    evento.preventDefault();
+  }
+});
+
+numero.addEventListener("input", () => {
+  const limpio = numero.value.replace(/\D/g, "").slice(0, 2);
+  if (numero.value !== limpio) numero.value = limpio;
+});
+}
+{
+const correo = document.getElementById("correo");
+
+correo.addEventListener("input", () => {
+  const valido = /^.+@.+\..+$/.test(correo.value);
+  correo.setCustomValidity(
+    !correo.value || valido ? "" : "Ejemplo: ana@correo.com"
+  );
+});
+}
+{
+const correo = document.getElementById("correo-reglas");
+
+correo.addEventListener("input", () => {
+  const [usuario, dominio = ""] = correo.value.split("@");
+  const extension = dominio.split(".").pop();
+  let error = "";
+
+  if (/[^a-z0-9.+]/i.test(usuario)) {
+    error = "Antes de la @ usa letras, números, puntos o +.";
+  } else if (/[^a-z0-9.]/i.test(dominio)) {
+    error = "En el dominio usa letras, números y puntos.";
+  } else if (correo.value && (!dominio.includes(".") || !/^[a-z]{2,}$/i.test(extension))) {
+    error = "Escribe un dominio con extensión, como correo.com.";
+  }
+
+  correo.setCustomValidity(error);
+});
+}
+{
+const clave = document.getElementById("clave-reglas");
+
+clave.addEventListener("input", () => {
+  const valor = clave.value;
+  const mayuscula = /[A-Z]/.test(valor);
+  const minuscula = /[a-z]/.test(valor);
+  const numero = /[0-9]/.test(valor);
+  const simbolo = /[\p{P}\p{S}]/u.test(valor);
+  const cumple = mayuscula && minuscula && numero && simbolo;
+
+  clave.setCustomValidity(
+    !valor || cumple ? "" : "Incluye mayúscula, minúscula, número y símbolo."
+  );
+});
+}
+{
+const clave = document.getElementById("clave-visible");
+const mostrar = document.getElementById("mostrar");
+
+mostrar.addEventListener("change", () => {
+  clave.type = mostrar.checked ? "text" : "password";
+});
+}
+{
+const clave = document.getElementById("clave");
+const confirmacion = document.getElementById("confirmacion");
+
+function compararClaves() {
+  const distintas = confirmacion.value && clave.value !== confirmacion.value;
+  confirmacion.setCustomValidity(
+    distintas ? "Las contraseñas deben coincidir." : ""
+  );
+}
+
+clave.addEventListener("input", compararClaves);
+confirmacion.addEventListener("input", compararClaves);
+}
+{
+const nombre = document.getElementById("nombre");
+
+nombre.addEventListener("input", () => {
+  const soloEspacios = nombre.value && nombre.value.trim() === "";
+  nombre.setCustomValidity(soloEspacios ? "Escribe un nombre." : "");
+});
+}
+{
+const entrada = document.getElementById("entrada");
+const salida = document.getElementById("salida");
+
+function validarFechas() {
+  const fueraDeOrden = entrada.value && salida.value && salida.value <= entrada.value;
+  salida.setCustomValidity(
+    fueraDeOrden ? "La salida debe ser posterior a la entrada." : ""
+  );
+}
+
+entrada.addEventListener("input", validarFechas);
+salida.addEventListener("input", validarFechas);
+}
+{
+const contacto = document.getElementById("contacto");
+const telefono = document.getElementById("telefono");
+
+function actualizarTelefono() {
+  telefono.required = contacto.value === "llamada";
+}
+
+contacto.addEventListener("change", actualizarTelefono);
+actualizarTelefono();
+}
+{
+const temas = document.getElementById("temas");
+const primera = temas.querySelector("input");
+
+function validarCasillas() {
+  const marcadas = temas.querySelectorAll("input:checked").length;
+  primera.setCustomValidity(marcadas >= 2 ? "" : "Marca al menos dos opciones.");
+}
+
+temas.addEventListener("change", validarCasillas);
+validarCasillas();
+}
+{
+const adjunto = document.getElementById("adjunto");
+
+adjunto.addEventListener("change", () => {
+  const archivo = adjunto.files[0];
+  const excede = archivo && archivo.size > 2_000_000;
+  adjunto.setCustomValidity(excede ? "El archivo supera los 2 MB." : "");
+});
+}
+{
+const cantidad = document.getElementById("cantidad");
+const stock = 5;
+
+cantidad.addEventListener("input", () => {
+  cantidad.setCustomValidity(
+    cantidad.valueAsNumber > stock ? "Solo quedan cinco unidades." : ""
+  );
+});
+}
+{
+const formulario = document.getElementById("envio");
+const palabra = document.getElementById("palabra");
+const aviso = document.getElementById("aviso-envio");
+
+formulario.addEventListener("submit", (evento) => {
+  if (palabra.value.trim().toLowerCase() !== "acepto") {
+    evento.preventDefault();
+    aviso.textContent = "Debes escribir «acepto».";
+  }
+});
+
+palabra.addEventListener("input", () => {
+  aviso.textContent = "";
+});
+}
+
+    document.querySelectorAll(".demo form").forEach((formulario) => {
+      const resultado = formulario.nextElementSibling;
+
+      formulario.addEventListener("submit", (evento) => {
+        if (evento.defaultPrevented) return;
+        evento.preventDefault();
+        resultado.textContent = "Datos válidos.";
+      });
+
+      formulario.addEventListener("input", () => {
+        resultado.textContent = "";
+      });
+
+      formulario.addEventListener("invalid", () => {
+        resultado.textContent = "";
+      }, true);
+    });
+  </script>
+</body>
+</html>

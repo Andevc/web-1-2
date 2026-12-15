@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repaso de JavaScript y DOM</title>
+  <script src="repaso-dom.js" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #eef2f6; color: #1e293b; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 1120px; margin: auto; padding: 32px 18px; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); }
+    h2 { margin-top: 32px; }
+    h3 { margin-top: 0; }
+    p { margin: 8px 0 14px; }
+    nav, .fila { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+    nav { margin: 18px 0; }
+    a { color: #4338ca; }
+    .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px; }
+    article { min-width: 0; padding: 18px; border: 1px solid #cbd5e1; border-radius: 14px; background: white; }
+    .grupo { display: grid; gap: 8px; }
+    input:not([type="checkbox"]), select, button { max-width: 100%; font: inherit; padding: 7px 10px; border: 1px solid #94a3b8; border-radius: 6px; }
+    button { cursor: pointer; border-color: #4338ca; background: #4338ca; color: white; }
+    button:disabled { cursor: default; opacity: .55; }
+    :focus-visible { outline: 3px solid #0e7490; outline-offset: 3px; }
+    output { display: block; white-space: pre-line; margin-top: 10px; color: #075249; }
+    .marcado { background: #fef3c7; }
+    .destacado { background: #dbeafe; padding: 10px; border-radius: 6px; }
+    .hecha { text-decoration: line-through; }
+    #prop-padre, #arrastre-zona { padding: 14px; border: 1px dashed #64748b; border-radius: 8px; }
+    #prop-registro { max-height: 9rem; overflow: auto; }
+    #tareas-lista li, #mov-lista li { padding-block: 4px; }
+    #galeria-foto { width: 140px; height: 140px; object-fit: cover; border-radius: 50%; margin: 12px 0; display: block; }
+    #galeria-foto[hidden] { display: none; }
+    dialog { max-width: min(420px, 90vw); border: 1px solid #cbd5e1; border-radius: 12px; }
+    dialog::backdrop { background: #0f172a85; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Repaso de JavaScript y DOM</h1>
+    <p>Prueba cada ejercicio y busca su número en <a href="guia-dom.md">la guía con el código explicado</a>.</p>
+    <nav aria-label="Secciones">
+      <a href="#fundamentos">Selección y cambios</a>
+      <a href="#eventos">Eventos y formularios</a>
+      <a href="#dinamico">Contenido dinámico</a>
+      <a href="#interfaz">Interfaces</a>
+    </nav>
+    <noscript><p>Activa JavaScript para probar los ejercicios.</p></noscript>
+  </header>
+
+  <section id="fundamentos">
+    <h2>Selección y cambios</h2>
+    <div class="tarjetas">
+      <article id="caso-01">
+        <h3>01 · Seleccionar y recorrer elementos</h3>
+        <ul id="seleccion-lista"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <button type="button" id="seleccion-probar">Seleccionar</button>
+        <output id="seleccion-salida"></output>
+      </article>
+      <article id="caso-02">
+        <h3>02 · Cambiar texto y contenido</h3>
+        <label for="texto-entrada">Prueba escribir &lt;b&gt;Hola&lt;/b&gt;</label>
+        <div class="fila">
+          <input id="texto-entrada" value="&lt;b&gt;Hola&lt;/b&gt;">
+          <button type="button" id="texto-literal">Mostrar como texto</button>
+          <button type="button" id="texto-html">Insertar HTML fijo</button>
+        </div>
+        <p id="texto-salida" aria-live="polite"></p>
+      </article>
+      <article id="caso-03">
+        <h3>03 · Clases, estilos y visibilidad</h3>
+        <div class="fila">
+          <button type="button" id="estilo-clase" aria-pressed="false">Destacar</button>
+          <button type="button" id="estilo-tamano">Cambiar tamaño</button>
+          <button type="button" id="estilo-ocultar" aria-expanded="true" aria-controls="estilo-caja">Ocultar</button>
+        </div>
+        <p id="estilo-caja">Puedes cambiar el aspecto de este párrafo.</p>
+      </article>
+      <article id="caso-04">
+        <h3>04 · Atributos y propiedades</h3>
+        <div class="fila">
+          <a id="atributo-enlace" href="#fundamentos" data-tipo="sección">Ir a Selección y cambios</a>
+          <button type="button" id="atributo-cambiar">Cambiar destino</button>
+          <button type="button" id="atributo-titulo">Añadir o quitar title</button>
+        </div>
+        <output id="atributo-salida"></output>
+      </article>
+      <article id="caso-05">
+        <h3>05 · Navegar entre padre, hijos y hermanos</h3>
+        <ul id="familia"><li>Primero</li><li id="familia-centro">Segundo</li><li>Tercero</li></ul>
+        <button type="button" id="familia-leer">Inspeccionar Segundo</button>
+        <output id="familia-salida"></output>
+      </article>
+    </div>
+  </section>
+
+  <section id="eventos">
+    <h2>Eventos y formularios</h2>
+    <div class="tarjetas">
+      <article id="caso-06">
+        <h3>06 · Escuchar clics y teclado</h3>
+        <div class="fila">
+          <button type="button" id="eventos-sumar">Sumar</button>
+          <button type="button" id="eventos-una">Solo una vez</button>
+          <button type="button" id="eventos-quitar">Quitar evento de Sumar</button>
+        </div>
+        <p><label for="eventos-tecla">Escribe o pulsa Escape para limpiar</label></p>
+        <input id="eventos-tecla">
+        <output id="eventos-salida">Contador: 0</output>
+      </article>
+      <article id="caso-07">
+        <h3>07 · Propagación de eventos</h3>
+        <label><input type="checkbox" id="prop-detener"> Detener burbujeo</label>
+        <p id="prop-padre"><button type="button" id="prop-hijo"><span>Haz clic aquí</span></button></p>
+        <button type="button" id="prop-limpiar">Limpiar registro</button>
+        <ol id="prop-registro" aria-live="polite"></ol>
+      </article>
+      <article id="caso-08">
+        <h3>08 · Enviar y validar un formulario</h3>
+        <form id="datos-form" class="grupo">
+          <label>Nombre <input name="nombre" id="datos-nombre" required></label>
+          <label>Turno <select name="turno" id="datos-turno" required>
+            <option value="">Elige</option><option>Mañana</option><option>Tarde</option>
+          </select></label>
+          <label><input type="checkbox" name="acepto" id="datos-acepto" required> Acepto</label>
+          <div class="fila">
+            <button type="submit">Enviar</button><button type="reset">Limpiar</button>
+          </div>
+        </form>
+        <output id="datos-salida"></output>
+      </article>
+    </div>
+  </section>
+
+  <section id="dinamico">
+    <h2>Contenido dinámico</h2>
+    <div class="tarjetas">
+      <article id="caso-09">
+        <h3>09 · Crear, editar y eliminar tareas</h3>
+        <form id="tareas-form" class="fila">
+          <label>Tarea <input id="tareas-texto" required maxlength="60"></label>
+          <button type="submit">Agregar</button>
+        </form>
+        <ul id="tareas-lista"></ul>
+        <p id="tareas-total" role="status"></p>
+      </article>
+      <article id="caso-10">
+        <h3>10 · Clonar y mover nodos</h3>
+        <ul id="mov-lista"><li>Elemento A</li><li>Elemento B</li></ul>
+        <div class="fila">
+          <button type="button" id="mov-mover">Mover primero al final</button>
+          <button type="button" id="mov-clonar">Clonar primero</button>
+          <button type="button" id="mov-quitar">Quitar último</button>
+        </div>
+      </article>
+      <article id="caso-11">
+        <h3>11 · Renderizar, buscar y ordenar una tabla</h3>
+        <div class="fila">
+          <label>Buscar <input id="tabla-buscar"></label>
+          <label>Orden <select id="tabla-orden"><option value="nombre">Nombre</option><option value="nota">Mayor nota</option></select></label>
+        </div>
+        <table><caption>Notas de práctica</caption><thead><tr><th scope="col">Nombre</th><th scope="col">Nota</th></tr></thead>
+          <tbody id="tabla-cuerpo"></tbody></table>
+        <output id="tabla-total"></output>
+        <template id="tabla-fila"><tr><td></td><td></td></tr></template>
+      </article>
+      <article id="caso-12">
+        <h3>12 · Guardar una preferencia</h3>
+        <div class="fila">
+          <label>Nombre <input id="guardar-nombre" maxlength="40"></label>
+          <button type="button" id="guardar-boton">Guardar</button>
+          <button type="button" id="guardar-borrar">Borrar</button>
+        </div>
+        <output id="guardar-salida"></output>
+      </article>
+    </div>
+  </section>
+
+  <section id="interfaz">
+    <h2>Interfaces y operaciones asíncronas</h2>
+    <div class="tarjetas">
+      <article id="caso-13">
+        <h3>13 · Abrir y cerrar un modal</h3>
+        <button type="button" id="modal-abrir">Abrir diálogo</button>
+        <dialog id="modal" aria-labelledby="modal-titulo">
+          <h4 id="modal-titulo">Diálogo de prueba</h4>
+          <p>Puedes cerrarlo con Escape o con el botón.</p>
+          <button type="button" id="modal-cerrar" autofocus>Cerrar</button>
+        </dialog>
+        <output id="modal-salida"></output>
+      </article>
+      <article id="caso-14">
+        <h3>14 · Slider con un índice</h3>
+        <output id="slider-salida"></output>
+        <div class="fila">
+          <button type="button" id="slider-ant">Anterior</button>
+          <button type="button" id="slider-sig">Siguiente</button>
+          <button type="button" id="slider-auto" aria-pressed="false">Iniciar automático</button>
+        </div>
+      </article>
+      <article id="caso-15">
+        <h3>15 · Vista previa de imagen</h3>
+        <label>Imagen <input id="galeria-archivo" type="file" accept="image/*"></label>
+        <img id="galeria-foto" alt="Vista previa de tu imagen" hidden>
+        <output id="galeria-salida"></output>
+      </article>
+      <article id="caso-16">
+        <h3>16 · Cargar y mostrar datos con fetch</h3>
+        <div class="fila">
+          <button type="button" id="carga-boton">Cargar materias</button>
+          <label><input type="checkbox" id="carga-fallo"> Simular JSON inválido</label>
+        </div>
+        <output id="carga-estado"></output>
+        <ul id="carga-lista"></ul>
+      </article>
+      <article id="caso-17">
+        <h3>17 · Arrastrar y soltar</h3>
+        <p id="arrastre-zona">Suelta aquí el elemento</p>
+        <button type="button" id="arrastre-ficha" draggable="true">Arrástrame o haz clic</button>
+        <output id="arrastre-salida"></output>
+      </article>
+    </div>
+  </section>
+</main>
+</body>
+</html>

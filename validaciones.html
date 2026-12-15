@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Validación de formulario</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font: 16px Arial, sans-serif;
+      background: #f1f5f9;
+      color: #172033;
+    }
+
+    form {
+      max-width: 420px;
+      margin: auto;
+      padding: 24px;
+      background: white;
+      border-radius: 12px;
+    }
+
+    h1 { margin-top: 0; font-size: 24px; }
+
+    .campo {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .campo input, button {
+      padding: 10px;
+      font: inherit;
+      border-radius: 6px;
+    }
+
+    .campo input { border: 1px solid #94a3b8; }
+    small { color: #475569; line-height: 1.4; }
+
+    button {
+      display: block;
+      margin-top: 18px;
+      border: 0;
+      background: #364fc7;
+      color: white;
+      cursor: pointer;
+    }
+
+    #resultado { color: #087443; }
+  </style>
+</head>
+<body>
+
+  <form id="formulario">
+    <h1>Validación de datos</h1>
+
+    <div class="campo">
+      <label for="numero">Número de hasta 2 dígitos</label>
+      <input type="number" id="numero" min="0" max="99"
+             step="1" inputmode="numeric" required>
+    </div>
+
+    <div class="campo">
+      <label for="correo">Correo electrónico</label>
+     <input type="email" id="correo" pattern=".+@.+\..+" required>
+      <small id="ayudaCorreo">
+        Antes de la @ puedes usar letras, números, puntos y el signo +.
+        Después de la @, escribe el dominio.
+      </small>
+    </div>
+
+    <div class="campo">
+      <label for="clave">Contraseña</label>
+      <input type="password" id="clave" minlength="8"
+             autocomplete="new-password" aria-describedby="ayudaClave" required>
+      <small id="ayudaClave">
+        Usa al menos 8 caracteres, una mayúscula, una minúscula,
+        un número y un símbolo.
+      </small>
+    </div>
+
+    <div class="campo">
+      <label for="confirmacion">Confirmar contraseña</label>
+      <input type="password" id="confirmacion"
+             autocomplete="new-password" required>
+    </div>
+
+    <div class="campo">
+      <label for="texto">Texto de hasta 10 caracteres</label>
+      <input type="text" id="texto" maxlength="10" required>
+    </div>
+
+    <label>
+      <input type="checkbox" id="mostrar">
+      Ver contraseñas
+    </label>
+
+    <button type="submit">Validar</button>
+    <p id="resultado" role="status"></p>
+  </form>
+
+  <script>
+    const formulario = document.getElementById("formulario");
+    const numero = document.getElementById("numero");
+    const clave = document.getElementById("clave");
+    const confirmacion = document.getElementById("confirmacion");
+    const mostrar = document.getElementById("mostrar");
+    const resultado = document.getElementById("resultado");
+
+    // El número admite hasta dos dígitos al escribir o pegar.
+    numero.addEventListener("beforeinput", (evento) => {
+      if (evento.data && /\D/.test(evento.data)) {
+        evento.preventDefault();
+      }
+    });
+
+    numero.addEventListener("input", () => {
+      const limpio = numero.value.replace(/\D/g, "").slice(0, 2);
+      if (numero.value !== limpio) numero.value = limpio;
+    });
+
+    function validarClave() {
+      const valor = clave.value;
+      const faltan = [];
+
+      if (valor.length < 8) faltan.push("al menos 8 caracteres");
+      if (!/\p{Lu}/u.test(valor)) faltan.push("una mayúscula");
+      if (!/\p{Ll}/u.test(valor)) faltan.push("una minúscula");
+      if (!/[0-9]/.test(valor)) faltan.push("un número");
+      if (!/[\p{P}\p{S}]/u.test(valor)) faltan.push("un símbolo");
+
+      clave.setCustomValidity(
+        valor && faltan.length ? "Incluye " + faltan.join(", ") + "." : ""
+      );
+    }
+
+    function compararClaves() {
+      const diferentes = confirmacion.value !== "" &&
+                         confirmacion.value !== clave.value;
+
+      confirmacion.setCustomValidity(
+        diferentes ? "Las contraseñas deben coincidir." : ""
+      );
+    }
+
+    clave.addEventListener("input", () => {
+      validarClave();
+      compararClaves();
+    });
+
+    confirmacion.addEventListener("input", compararClaves);
+
+    mostrar.addEventListener("change", () => {
+      const tipo = mostrar.checked ? "text" : "password";
+      clave.type = tipo;
+      confirmacion.type = tipo;
+    });
+
+    formulario.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+      resultado.textContent = "Todos los datos son válidos.";
+    });
+
+    formulario.addEventListener("input", () => {
+      resultado.textContent = "";
+    });
+  </script>
+
+</body>
+</html>

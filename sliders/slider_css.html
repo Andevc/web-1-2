@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slider CSS</title>
+  <style>
+    .slider {
+      max-width: 500px;
+      margin: 40px auto;
+      text-align: center;
+      font: 18px Arial, sans-serif;
+    }
+
+    .ventana { overflow: hidden; border-radius: 12px; }
+    .pista { display: flex; animation: mover 9s infinite; }
+
+    .slide {
+      flex: 0 0 100%;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      color: white;
+    }
+
+    .azul { background: #364fc7; }
+    .verde { background: #087f5b; }
+    .rojo { background: #c2255c; }
+
+    a { color: white; text-decoration: none; font-size: 28px; }
+    label, button { cursor: pointer; font: inherit; }
+    .control { display: inline-block; margin-top: 12px; }
+
+    @keyframes mover {
+      0%, 28%   { transform: translateX(0); }
+      33%, 61%  { transform: translateX(-100%); }
+      66%, 94%  { transform: translateX(-200%); }
+      100%      { transform: translateX(-300%); }
+    }
+
+    #pausa:checked ~ .ventana .pista { animation-play-state: paused; }
+    .control::after { content: "⏸ Pausar"; }
+    #pausa:checked ~ .control::after { content: "▶ Reanudar"; }
+
+    .destino, #pausa, .reiniciar { display: none; }
+    .destino:target ~ .ventana .pista { animation: none; }
+    #dos:target ~ .ventana .pista { transform: translateX(-100%); }
+    #tres:target ~ .ventana .pista { transform: translateX(-200%); }
+    .destino:target ~ .control { display: none; }
+    .destino:target ~ .reiniciar { display: inline-block; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <form class="slider">
+    <span class="destino" id="uno"></span>
+    <span class="destino" id="dos"></span>
+    <span class="destino" id="tres"></span>
+    <input type="checkbox" id="pausa">
+
+    <div class="ventana">
+      <div class="pista">
+        <div class="slide azul">
+          <a href="#tres" aria-label="Anterior">❮</a>
+          Diapositiva 1
+          <a href="#dos" aria-label="Siguiente">❯</a>
+        </div>
+
+        <div class="slide verde">
+          <a href="#uno" aria-label="Anterior">❮</a>
+          Diapositiva 2
+          <a href="#tres" aria-label="Siguiente">❯</a>
+        </div>
+
+        <div class="slide rojo">
+          <a href="#dos" aria-label="Anterior">❮</a>
+          Diapositiva 3
+          <a href="#uno" aria-label="Siguiente">❯</a>
+        </div>
+
+        <!-- Copia de la primera para que el ciclo avance sin retroceder -->
+        <div class="slide azul">
+          <a href="#tres" aria-label="Anterior">❮</a>
+          Diapositiva 1
+          <a href="#dos" aria-label="Siguiente">❯</a>
+        </div>
+      </div>
+    </div>
+
+    <label class="control" for="pausa"></label>
+    <button class="reiniciar" type="submit" formaction="?">↻ Reiniciar automático</button>
+  </form>
+</body>
+</html>
