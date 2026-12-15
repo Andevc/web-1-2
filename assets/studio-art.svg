@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="560" viewBox="0 0 600 560" fill="none">
+  <defs>
+    <pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" stroke="#F8F0DF" stroke-opacity=".16" stroke-width=".7"/></pattern>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".65" fill="#F8F0DF" fill-opacity=".19"/></pattern>
+    <radialGradient id="orb"><stop stop-color="#e7af75"/><stop offset=".55" stop-color="#bc623d"/><stop offset="1" stop-color="#944027"/></radialGradient>
+    <linearGradient id="frame" x1="200" y1="30" x2="450" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#cf7b50"/><stop offset="1" stop-color="#a14a30"/></linearGradient>
+    <clipPath id="arch"><path d="M147 238a169 169 0 0 1 338 0v244H147Z"/></clipPath>
+  </defs>
+  <path d="M125 282a192 192 0 0 1 384 0v208H125Z" fill="url(#frame)"/>
+  <g clip-path="url(#arch)">
+    <path d="M147 238a169 169 0 0 1 338 0v244H147Z" fill="#DFB786"/>
+    <path d="M147 238a169 169 0 0 1 338 0v244H147Z" fill="url(#dots)"/>
+    <circle cx="335" cy="219" r="115" fill="url(#orb)"/>
+    <g stroke="#F8F0DF" stroke-opacity=".42" stroke-width=".85">
+      <ellipse cx="335" cy="219" rx="115" ry="33" transform="rotate(-33 335 219)"/>
+      <ellipse cx="335" cy="219" rx="115" ry="64" transform="rotate(-33 335 219)"/>
+      <ellipse cx="335" cy="219" rx="115" ry="93" transform="rotate(-33 335 219)"/>
+      <ellipse cx="335" cy="219" rx="35" ry="115" transform="rotate(-33 335 219)"/>
+      <ellipse cx="335" cy="219" rx="70" ry="115" transform="rotate(-33 335 219)"/>
+    </g>
+    <path d="M147 417 485 310v172H147Z" fill="#6B6843"/>
+    <path d="M147 417 485 310v172H147Z" fill="url(#grid)"/>
+  </g>
+  <rect x="358" y="288" width="194" height="184" rx="25" fill="#5B5D3C"/>
+  <rect x="358" y="288" width="194" height="184" rx="25" fill="url(#dots)"/>
+  <g stroke="#C4BD92" stroke-opacity=".65" stroke-width=".8">
+    <ellipse cx="456" cy="382" rx="74" ry="35"/>
+    <ellipse cx="456" cy="382" rx="51" ry="35"/>
+    <ellipse cx="456" cy="382" rx="25" ry="35"/>
+    <path d="M382 382h148m-141-15h134m-133 30h133m-113-41h93m-93 52h93"/>
+  </g>
+  <g transform="rotate(-7 213 323)">
+    <rect x="45" y="212" width="315" height="220" rx="15" fill="#29271F"/>
+    <rect x="53" y="220" width="299" height="204" rx="9" stroke="#EAD6AD" stroke-opacity=".45"/>
+    <path d="M53 253h299" stroke="#EAD6AD" stroke-opacity=".3"/>
+    <circle cx="71" cy="237" r="4" fill="#BA603F"/><circle cx="86" cy="237" r="4" fill="#EAD6AD"/><circle cx="101" cy="237" r="4" fill="#848561"/>
+    <text x="318" y="241" fill="#BFB399" font-family="monospace" font-size="9" text-anchor="end">PLAYGROUND.JS</text>
+    <g font-family="monospace" font-size="12">
+      <text x="70" y="287" fill="#B8AD94">01</text><text x="99" y="287" fill="#D48B62">const</text><text x="142" y="287" fill="#F8F0DF">idea = {</text>
+      <text x="70" y="314" fill="#B8AD94">02</text><text x="115" y="314" fill="#F8F0DF">curiosidad:</text><text x="207" y="314" fill="#C2C593">true,</text>
+      <text x="70" y="341" fill="#B8AD94">03</text><text x="115" y="341" fill="#F8F0DF">posibilidades:</text><text x="228" y="341" fill="#C2C593">'∞'</text>
+      <text x="70" y="368" fill="#B8AD94">04</text><text x="99" y="368" fill="#F8F0DF">};</text>
+      <text x="70" y="401" fill="#B8AD94">05</text><text x="99" y="401" fill="#D48B62">crear</text><text x="141" y="401" fill="#F8F0DF">(idea);</text>
+    </g>
+  </g>
+  <circle cx="105" cy="174" r="40" fill="#29271F"/>
+  <circle cx="105" cy="174" r="33" stroke="#EAD6AD" stroke-opacity=".5"/>
+  <text x="105" y="182" text-anchor="middle" fill="#F8F0DF" font-family="monospace" font-size="23">&lt;/&gt;</text>
+  <g stroke="#AE4F30" stroke-width="1">
+    <path d="M509 40v74m-37-37h74m-63-26 52 52m0-52-52 52m12-34 28 68m-48-48 68 28m-68 0 68-28m-48 48 28-68"/>
+  </g>
+  <circle cx="509" cy="77" r="6" fill="#AE4F30"/>
+  <path d="m73 441 5 15 15 5-15 5-5 15-5-15-15-5 15-5Z" fill="#5B5D3C"/>
+  <path d="m539 207 4 12 12 4-12 4-4 12-4-12-12-4 12-4Z" fill="#29271F"/>
+  <path d="M29 137c-24-42 57-78 132-65" stroke="#736B59" stroke-opacity=".6" stroke-width=".8"/>
+  <circle cx="161" cy="72" r="3" fill="#29271F"/>
+  <rect x="135" y="466" width="184" height="63" rx="10" fill="#F8F0DF" stroke="#DDCEB3"/>
+  <text x="153" y="489" fill="#736B59" font-family="sans-serif" font-size="9" letter-spacing="1">PRUEBA. APRENDE. CREA.</text>
+  <text x="153" y="510" fill="#29271F" font-family="monospace" font-size="12">Una idea a la vez. ↗</text>
+</svg>

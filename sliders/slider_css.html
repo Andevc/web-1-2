@@ -5,58 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Slider CSS</title>
   <style>
-    .slider {
-      max-width: 500px;
-      margin: 40px auto;
-      text-align: center;
-      font: 18px Arial, sans-serif;
-    }
-
-    .ventana { overflow: hidden; border-radius: 12px; }
-    .pista { display: flex; animation: mover 9s infinite; }
-
-    .slide {
-      flex: 0 0 100%;
-      height: 180px;
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      color: white;
-    }
-
-    .azul { background: #364fc7; }
-    .verde { background: #087f5b; }
-    .rojo { background: #c2255c; }
-
-    a { color: white; text-decoration: none; font-size: 28px; }
-    label, button { cursor: pointer; font: inherit; }
-    .control { display: inline-block; margin-top: 12px; }
-
+    .pista { animation: mover 9s infinite; }
     @keyframes mover {
-      0%, 28%   { transform: translateX(0); }
-      33%, 61%  { transform: translateX(-100%); }
-      66%, 94%  { transform: translateX(-200%); }
-      100%      { transform: translateX(-300%); }
+      0%, 28% { transform: translateX(0); }
+      33%, 61% { transform: translateX(-100%); }
+      66%, 94% { transform: translateX(-200%); }
+      100% { transform: translateX(-300%); }
     }
-
     #pausa:checked ~ .ventana .pista { animation-play-state: paused; }
     .control::after { content: "⏸ Pausar"; }
     #pausa:checked ~ .control::after { content: "▶ Reanudar"; }
-
-    .destino, #pausa, .reiniciar { display: none; }
     .destino:target ~ .ventana .pista { animation: none; }
     #dos:target ~ .ventana .pista { transform: translateX(-100%); }
     #tres:target ~ .ventana .pista { transform: translateX(-200%); }
     .destino:target ~ .control { display: none; }
-    .destino:target ~ .reiniciar { display: inline-block; margin-top: 12px; }
+    .destino:target ~ .reiniciar { display: inline-flex; margin-top: 20px; }
   </style>
+  <meta name="theme-color" content="#29271f">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preload" href="../assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/theme.css">
+  <script>if (window.self !== window.top) document.documentElement.classList.add("embedded");</script>
 </head>
-<body>
+<body class="demo-page css-slider" id="inicio">
+  <header class="site-header">
+    <a class="site-brand" href="../index.html" aria-label="WebDom, inicio">
+      <span class="brand-star" aria-hidden="true">✳</span>
+      <span class="brand-name">WEB<small>DOM</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="../index.html">Inicio</a>
+      <a href="../repaso-sliders.html" aria-current="page">Sliders</a>
+      <a href="../repaso-validaciones.html">Validaciones</a>
+      <a href="../03_Practica-JS/index.html">JavaScript</a>
+      <a href="../dom/repaso-dom.html">DOM</a>
+    </nav>
+    <a class="nav-guide" href="../index.html#guias">Las guías <span aria-hidden="true">↗</span></a>
+  </header>
+  <div class="demo-intro"><p class="eyebrow">Movimiento / 05</p><h1>El poder de lo simple.</h1><p>Animación, navegación y pausa con las posibilidades de CSS.</p></div>
   <form class="slider">
     <span class="destino" id="uno"></span>
     <span class="destino" id="dos"></span>
     <span class="destino" id="tres"></span>
-    <input type="checkbox" id="pausa">
+    <input type="checkbox" id="pausa" aria-label="Pausar animación">
 
     <div class="ventana">
       <div class="pista">
@@ -90,5 +81,10 @@
     <label class="control" for="pausa"></label>
     <button class="reiniciar" type="submit" formaction="?">↻ Reiniciar automático</button>
   </form>
+  <footer class="site-footer">
+    <a class="site-brand" href="../index.html"><span class="brand-star" aria-hidden="true">✳</span><span class="brand-name">WEB<small>DOM</small></span></a>
+    <p>Un cuaderno de ideas, código y mucha práctica.</p>
+    <a href="#inicio">Volver arriba ↑</a>
+  </footer>
 </body>
 </html>

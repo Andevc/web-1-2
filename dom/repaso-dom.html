@@ -5,40 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Repaso de JavaScript y DOM</title>
   <script src="repaso-dom.js" defer></script>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #eef2f6; color: #1e293b; font: 16px/1.5 system-ui, sans-serif; }
-    main { max-width: 1120px; margin: auto; padding: 32px 18px; }
-    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); }
-    h2 { margin-top: 32px; }
-    h3 { margin-top: 0; }
-    p { margin: 8px 0 14px; }
-    nav, .fila { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
-    nav { margin: 18px 0; }
-    a { color: #4338ca; }
-    .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px; }
-    article { min-width: 0; padding: 18px; border: 1px solid #cbd5e1; border-radius: 14px; background: white; }
-    .grupo { display: grid; gap: 8px; }
-    input:not([type="checkbox"]), select, button { max-width: 100%; font: inherit; padding: 7px 10px; border: 1px solid #94a3b8; border-radius: 6px; }
-    button { cursor: pointer; border-color: #4338ca; background: #4338ca; color: white; }
-    button:disabled { cursor: default; opacity: .55; }
-    :focus-visible { outline: 3px solid #0e7490; outline-offset: 3px; }
-    output { display: block; white-space: pre-line; margin-top: 10px; color: #075249; }
-    .marcado { background: #fef3c7; }
-    .destacado { background: #dbeafe; padding: 10px; border-radius: 6px; }
-    .hecha { text-decoration: line-through; }
-    #prop-padre, #arrastre-zona { padding: 14px; border: 1px dashed #64748b; border-radius: 8px; }
-    #prop-registro { max-height: 9rem; overflow: auto; }
-    #tareas-lista li, #mov-lista li { padding-block: 4px; }
-    #galeria-foto { width: 140px; height: 140px; object-fit: cover; border-radius: 50%; margin: 12px 0; display: block; }
-    #galeria-foto[hidden] { display: none; }
-    dialog { max-width: min(420px, 90vw); border: 1px solid #cbd5e1; border-radius: 12px; }
-    dialog::backdrop { background: #0f172a85; }
-  </style>
+  <meta name="theme-color" content="#29271f">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preload" href="../assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/theme.css">
 </head>
-<body>
+<body class="dom-page" id="inicio">
+  <header class="site-header">
+    <a class="site-brand" href="../index.html" aria-label="WebDom, inicio">
+      <span class="brand-star" aria-hidden="true">✳</span>
+      <span class="brand-name">WEB<small>DOM</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="../index.html">Inicio</a>
+      <a href="../repaso-sliders.html">Sliders</a>
+      <a href="../repaso-validaciones.html">Validaciones</a>
+      <a href="../03_Practica-JS/index.html">JavaScript</a>
+      <a href="../dom/repaso-dom.html" aria-current="page">DOM</a>
+    </nav>
+    <a class="nav-guide" href="../index.html#guias">Las guías <span aria-hidden="true">↗</span></a>
+  </header>
 <main>
   <header>
+    <p class="eyebrow">04 / Una web que responde</p>
     <h1>Repaso de JavaScript y DOM</h1>
     <p>Prueba cada ejercicio y busca su número en <a href="guia-dom.md">la guía con el código explicado</a>.</p>
     <nav aria-label="Secciones">
@@ -224,5 +213,10 @@
     </div>
   </section>
 </main>
+  <footer class="site-footer">
+    <a class="site-brand" href="../index.html"><span class="brand-star" aria-hidden="true">✳</span><span class="brand-name">WEB<small>DOM</small></span></a>
+    <p>Un cuaderno de ideas, código y mucha práctica.</p>
+    <a href="#inicio">Volver arriba ↑</a>
+  </footer>
 </body>
 </html>

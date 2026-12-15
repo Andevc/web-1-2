@@ -4,71 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Repaso de sliders</title>
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: #eef2f6;
-      color: #1e293b;
-      font-family: Arial, sans-serif;
-      line-height: 1.5;
-    }
-
-    .pagina {
-      width: min(1400px, 100%);
-      margin: auto;
-      padding: 40px 24px;
-    }
-
-    .encabezado { margin-bottom: 28px; }
-    h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.6rem); }
-    .encabezado p { margin: 0 0 16px; color: #475569; }
-    a { color: #4338ca; text-underline-offset: 3px; }
-    a:focus-visible { outline: 3px solid #4338ca; outline-offset: 4px; }
-
-    .tarjetas {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .tarjeta {
-      min-width: 0;
-      overflow: hidden;
-      border: 1px solid #cbd5e1;
-      border-radius: 18px;
-      background: white;
-      box-shadow: 0 6px 20px #0f172a08;
-    }
-
-    .titulo { padding: 22px 24px 18px; }
-    .numero { color: #4338ca; font-size: 0.8rem; font-weight: bold; }
-    h2 { margin: 4px 0 8px; font-size: 1.25rem; }
-    .titulo p { margin: 0 0 12px; color: #475569; }
-    .archivo { font-family: monospace; font-size: 0.9rem; }
-
-    iframe {
-      display: block;
-      width: 100%;
-      height: 390px;
-      border: 0;
-      border-top: 1px solid #e2e8f0;
-      background: #f1f5f9;
-    }
-
-    .nota { margin: 24px 0 0; color: #475569; font-size: 0.9rem; }
-
-    @media (max-width: 800px) {
-      .pagina { padding: 24px 16px; }
-      .tarjetas { grid-template-columns: 1fr; }
-      .titulo { padding: 20px; }
-    }
-  </style>
+  <meta name="theme-color" content="#29271f">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
 </head>
-<body>
+<body class="review-page" id="inicio">
+  <header class="site-header">
+    <a class="site-brand" href="index.html" aria-label="WebDom, inicio">
+      <span class="brand-star" aria-hidden="true">✳</span>
+      <span class="brand-name">WEB<small>DOM</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="repaso-sliders.html" aria-current="page">Sliders</a>
+      <a href="repaso-validaciones.html">Validaciones</a>
+      <a href="03_Practica-JS/index.html">JavaScript</a>
+      <a href="dom/repaso-dom.html">DOM</a>
+    </nav>
+    <a class="nav-guide" href="index.html#guias">Las guías <span aria-hidden="true">↗</span></a>
+  </header>
   <main class="pagina">
     <header class="encabezado">
+      <p class="eyebrow">01 / Movimiento e interacción</p>
       <h1>Repaso de sliders</h1>
       <p>Cinco ejemplos para practicar los botones, los temporizadores y las animaciones.</p>
       <a href="guia-sliders.md">Ver la guía con código y explicaciones</a>
@@ -128,5 +86,10 @@
 
     <p class="nota">Cada tarjeta muestra el archivo original en un iframe. Conserva esta página junto a los cinco archivos HTML para que todos los ejemplos funcionen.</p>
   </main>
+  <footer class="site-footer">
+    <a class="site-brand" href="index.html"><span class="brand-star" aria-hidden="true">✳</span><span class="brand-name">WEB<small>DOM</small></span></a>
+    <p>Un cuaderno de ideas, código y mucha práctica.</p>
+    <a href="#inicio">Volver arriba ↑</a>
+  </footer>
 </body>
 </html>

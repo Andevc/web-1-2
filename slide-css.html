@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desliza. Explora. Repite. · WebDom</title>
+  <meta name="theme-color" content="#29271f">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script>if (window.self !== window.top) document.documentElement.classList.add("embedded");</script>
+</head>
+<body class="demo-page anchor-slider" id="inicio">
+  <header class="site-header">
+    <a class="site-brand" href="index.html" aria-label="WebDom, inicio">
+      <span class="brand-star" aria-hidden="true">✳</span>
+      <span class="brand-name">WEB<small>DOM</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="repaso-sliders.html" aria-current="page">Sliders</a>
+      <a href="repaso-validaciones.html">Validaciones</a>
+      <a href="03_Practica-JS/index.html">JavaScript</a>
+      <a href="dom/repaso-dom.html">DOM</a>
+    </nav>
+    <a class="nav-guide" href="index.html#guias">Las guías <span aria-hidden="true">↗</span></a>
+  </header>
+  <div class="demo-intro"><p class="eyebrow">Movimiento / Solo CSS</p><h1>Desliza. Explora. Repite.</h1><p>Un slider con enlaces y desplazamiento suave, hecho con CSS.</p></div>
+<div class="slider">
+  <div id="slide-1" class="slide slide-azul">Slide 1</div>
+  <div id="slide-2" class="slide slide-morado">Slide 2</div>
+  <div id="slide-3" class="slide slide-verde">Slide 3</div>
+</div>
+
+<nav class="slider-nav" aria-label="Elegir diapositiva">
+  <a class="slider-boton" href="#slide-1">1</a>
+  <a class="slider-boton" href="#slide-2">2</a>
+  <a class="slider-boton" href="#slide-3">3</a>
+</nav>
+
+
+  <footer class="site-footer">
+    <a class="site-brand" href="index.html"><span class="brand-star" aria-hidden="true">✳</span><span class="brand-name">WEB<small>DOM</small></span></a>
+    <p>Un cuaderno de ideas, código y mucha práctica.</p>
+    <a href="#inicio">Volver arriba ↑</a>
+  </footer>
+</body>
+</html>

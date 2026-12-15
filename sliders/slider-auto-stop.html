@@ -5,72 +5,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Slider automático</title>
-
-    <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: grid;
-            place-items: center;
-            background: #f1f5f9;
-            font-family: Arial, sans-serif;
-        }
-
-        .slider {
-            width: min(90%, 640px);
-        }
-
-        .vista {
-            overflow: hidden;
-            border-radius: 16px;
-        }
-
-        .slides {
-            display: flex;
-            transition: transform 0.5s ease;
-        }
-
-        .slide {
-            flex: 0 0 100%;
-            height: 250px;
-            display: grid;
-            place-items: center;
-            color: white;
-            font-size: 2rem;
-        }
-
-        .slide-1 {
-            background: #4338ca;
-        }
-
-        .slide-2 {
-            background: #0f766e;
-        }
-
-        .slide-3 {
-            background: #9d174d;
-        }
-
-        .controles {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 16px;
-        }
-
-        button {
-            border: 0;
-            border-radius: 8px;
-            padding: 10px 18px;
-            background: #1e293b;
-            color: white;
-            font: inherit;
-            cursor: pointer;
-        }
-    </style>
+  <meta name="theme-color" content="#29271f">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preload" href="../assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/theme.css">
+  <script>if (window.self !== window.top) document.documentElement.classList.add("embedded");</script>
 </head>
 
-<body>
+<body class="demo-page" id="inicio">
+  <header class="site-header">
+    <a class="site-brand" href="../index.html" aria-label="WebDom, inicio">
+      <span class="brand-star" aria-hidden="true">✳</span>
+      <span class="brand-name">WEB<small>DOM</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="../index.html">Inicio</a>
+      <a href="../repaso-sliders.html" aria-current="page">Sliders</a>
+      <a href="../repaso-validaciones.html">Validaciones</a>
+      <a href="../03_Practica-JS/index.html">JavaScript</a>
+      <a href="../dom/repaso-dom.html">DOM</a>
+    </nav>
+    <a class="nav-guide" href="../index.html#guias">Las guías <span aria-hidden="true">↗</span></a>
+  </header>
+  <div class="demo-intro"><p class="eyebrow">Movimiento / 03</p><h1>A tu propio ritmo.</h1><p>Pausa el movimiento para mirar con calma y reanúdalo cuando quieras.</p></div>
     <section class="slider" aria-label="Slider automático">
         <div class="vista">
             <div class="slides" id="diapositivas">
@@ -110,6 +67,11 @@
         };
     </script>
 
+  <footer class="site-footer">
+    <a class="site-brand" href="../index.html"><span class="brand-star" aria-hidden="true">✳</span><span class="brand-name">WEB<small>DOM</small></span></a>
+    <p>Un cuaderno de ideas, código y mucha práctica.</p>
+    <a href="#inicio">Volver arriba ↑</a>
+  </footer>
 </body>
 
 </html>

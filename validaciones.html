@@ -4,59 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Validación de formulario</title>
-
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      padding: 24px;
-      font: 16px Arial, sans-serif;
-      background: #f1f5f9;
-      color: #172033;
-    }
-
-    form {
-      max-width: 420px;
-      margin: auto;
-      padding: 24px;
-      background: white;
-      border-radius: 12px;
-    }
-
-    h1 { margin-top: 0; font-size: 24px; }
-
-    .campo {
-      display: grid;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
-    .campo input, button {
-      padding: 10px;
-      font: inherit;
-      border-radius: 6px;
-    }
-
-    .campo input { border: 1px solid #94a3b8; }
-    small { color: #475569; line-height: 1.4; }
-
-    button {
-      display: block;
-      margin-top: 18px;
-      border: 0;
-      background: #364fc7;
-      color: white;
-      cursor: pointer;
-    }
-
-    #resultado { color: #087443; }
-  </style>
+  <meta name="theme-color" content="#29271f">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script>if (window.self !== window.top) document.documentElement.classList.add("embedded");</script>
 </head>
-<body>
+<body class="demo-page form-page" id="inicio">
+  <header class="site-header">
+    <a class="site-brand" href="index.html" aria-label="WebDom, inicio">
+      <span class="brand-star" aria-hidden="true">✳</span>
+      <span class="brand-name">WEB<small>DOM</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="repaso-sliders.html">Sliders</a>
+      <a href="repaso-validaciones.html" aria-current="page">Validaciones</a>
+      <a href="03_Practica-JS/index.html">JavaScript</a>
+      <a href="dom/repaso-dom.html">DOM</a>
+    </nav>
+    <a class="nav-guide" href="index.html#guias">Las guías <span aria-hidden="true">↗</span></a>
+  </header>
+  <div class="demo-intro"><p class="eyebrow">El laboratorio de formularios</p><h1>Cada dato en su lugar.</h1><p>Prueba las reglas, compara las contraseñas y observa cómo responde tu formulario.</p></div>
+  <main class="standalone-content">
 
   <form id="formulario">
-    <h1>Validación de datos</h1>
+    <h2>Validación de datos</h2>
 
     <div class="campo">
       <label for="numero">Número de hasta 2 dígitos</label>
@@ -103,7 +76,9 @@
     <p id="resultado" role="status"></p>
   </form>
 
-  <script>
+
+  </main>
+<script>
     const formulario = document.getElementById("formulario");
     const numero = document.getElementById("numero");
     const clave = document.getElementById("clave");
@@ -170,5 +145,10 @@
     });
   </script>
 
+  <footer class="site-footer">
+    <a class="site-brand" href="index.html"><span class="brand-star" aria-hidden="true">✳</span><span class="brand-name">WEB<small>DOM</small></span></a>
+    <p>Un cuaderno de ideas, código y mucha práctica.</p>
+    <a href="#inicio">Volver arriba ↑</a>
+  </footer>
 </body>
 </html>

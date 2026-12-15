@@ -4,6 +4,12 @@ Cuaderno de prácticas de **HTML, CSS y JavaScript** con ejemplos interactivos y
 
 La [portada del proyecto](index.html) reúne todos los ejemplos. Para ejecutarlos, abre esa página en tu navegador local o entra a la portada publicada en GitHub Pages. Los enlaces a archivos HTML dentro del repositorio de GitHub permiten consultar su código.
 
+## Diseño de la interfaz
+
+Las 15 páginas comparten una estética retro con fondo crema, acentos terracota, verde oliva y carbón. La paleta, la tipografía, la navegación y los controles están definidos en [assets/theme.css](assets/theme.css). La práctica de JavaScript añade sus ajustes de distribución en [03_Practica-JS/style.css](03_Practica-JS/style.css).
+
+Las fuentes Anton y DM Sans se incluyen localmente en `assets/fonts/`, junto con sus licencias, para que el diseño también funcione sin conexión. La ilustración de la portada y el favicon están en `assets/`. Conserva esta carpeta al copiar o publicar el proyecto.
+
 ## Guías de estudio
 
 Estas son las cuatro guías del proyecto. Puedes leerlas directamente en GitHub:
